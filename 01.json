@@ -1,0 +1,31 @@
+{
+    "log": {
+        "disabled": false,
+        "level": "fatal",
+        "timestamp": true
+    },
+
+    "inbounds": [
+        {
+            "type": "vmess",
+            "listen": "0.0.0.0",
+            "listen_port": 80,
+            "udp_fragment": true,
+            "tcp_fast_open": true,
+            "users": [
+                {
+                    "uuid": "2f16e04c-8a65-42e6-a35a-c9f919efb793"
+                }
+            ],
+            "transport": {
+                "type": "ws",
+                "path": ""
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "tag": "direct",
+            "type": "direct"
+        }]
+}
