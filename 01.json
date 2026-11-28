@@ -110,10 +110,18 @@
       },
       "streamSettings": {
         "network": "ws",
+        "security": "none",
         "wsSettings": {
-          "path": "/"
+          "path": "/",
+          "headers": {
+          "Host": "bama.ir"
+          }
         }
-      }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": ["http", "tls", "quic"]
+      }      
     }
   ],
     "outbounds": [
