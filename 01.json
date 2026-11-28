@@ -1,239 +1,522 @@
-
-  {
-    "_v2rayNG | Happ": [
-      "Please keep the Xray core and your v2ray client up to date; some clients may be incompatible",
-      "Use MASQUE with official endpoints or official clients only; third-party resources may cause privacy leaks or losses",
-      "This config is completely free! Beware of scams, and share it with your friends!",
-      "For technical research only. Delete the config after 24 hours; any other use is prohibited!",
-      "Website - https://darknessshade.github.io/Masque-Generator/",
-      "Telegram - https://t.me/ConfigWireguard"
-    ],
+{
     "log": {
-      "loglevel": "warning"
+        "level": "info"
     },
-    "dns": {
-      "hosts": {
-        "one.one.one.one": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "1dot1dot1dot1.cloudflare-dns.com": [
-          "1.1.1.1",
-          "1.0.0.1",
-          "2606:4700:4700::1111",
-          "2606:4700:4700::1001"
-        ],
-        "dns.google": [
-          "8.8.8.8",
-          "8.8.4.4",
-          "2001:4860:4860::8888",
-          "2001:4860:4860::8844"
-        ],
-        "cloudflare-dns.com": [
-          "104.16.249.249",
-          "104.16.248.249",
-          "2606:4700::6810:f8f9",
-          "2606:4700::6810:f9f9"
-        ],
-        "dns.cloudflare.com": [
-          "162.159.61.8",
-          "172.64.41.8",
-          "2a06:98c1:52::8",
-          "2803:f800:53::8"
-        ],
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112",
-          "2620:fe::fe",
-          "2620:fe::9"
-        ],
-        "dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1",
-          "2a02:6b8::feed:0ff",
-          "2a02:6b8:0:1::feed:0ff"
-        ],
-        "dns.sb": [
-          "45.11.45.11",
-          "185.222.222.222",
-          "2a09::",
-          "2a11::"
-        ],
-        "dns.umbrella.com": [
-          "208.67.220.220",
-          "208.67.222.222",
-          "2620:119:35::35",
-          "2620:119:53::53"
-        ],
-        "dns.sse.cisco.com": [
-          "208.67.220.220",
-          "208.67.222.222",
-          "2620:119:35::35",
-          "2620:119:53::53"
-        ],
-        "engage.cloudflareclient.com": [
-          "162.159.192.1",
-          "2606:4700:d0::a29f:c001"
-        ]
-      },
-      "servers": [
-        {
-          "address": "localhost",
-          "domains": [
-            "geosite:category-ir",
-            "domain:ir"
-          ],
-          "skipFallback": true,
-          "tag": "direct-dns"
-        },
-        "https://cloudflare-dns.com/dns-query",
-        "https://dns.google/dns-query",
-        "8.8.8.8"
-      ],
-      "tag": "dns-module"
-    },
-  "inbounds": [
-    {
-      "port": 80,
-      "listen": "0.0.0.0",
-      "protocol": "vmess",
-      "settings": {
-        "clients": [
-          {
-            "id": "2f16e04c-8a65-42e6-a35a-c9f919efb793",
-            "alterId": 0,
-            "email": "user@example.com"
-          }
-        ]
-      },
-      "streamSettings": {
-        "network": "ws",
-        "security": "none",
-        "wsSettings": {
-          "path": "/"
-        }
-      },
-      "sniffing": {
+    "ntp": {
         "enabled": true,
-        "destOverride": ["http", "tls", "quic"]
-      }      
-    }
-  ],
-    "outbounds": [
-      {
-        "protocol": "masque",
-        "settings": {
-          "address": "162.159.198.212",
-          "port": 8095,
-          "remoteDNS": [
-            "1.1.1.1",
-            "8.8.8.8"
-          ]
-        },
-        "streamSettings": {
-          "method": "masque",
-          "masqueSettings": {
-            "warp": {
-              "privateKey": "MHcCAQEEIFfYJaMHGMVRYhe4YbUlS4lTae6pakpgCxLo1mBdVwr6oAoGCCqGSM49AwEHoUQDQgAEbaNVsHTd4IMT+AvR+rbh3ULyDrs0MzG37oN2wn0d9B4wqDXiSnAhtKdtPCTCCPOiWoEMU4+hNCVivJpYZrMIeQ==",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==",
-              "address": [
-                "172.16.0.2/32",
-                "2606:4700:110:8618:4e74:72e5:adf1:23ba/128"
-              ]
+        "server": "ntp.iranet.ir",
+        "interval": "12h"
+    },
+    "inbounds": [
+        {
+            "type": "vmess",
+            "listen": "0.0.0.0",
+            "listen_port": 80,
+            "udp_fragment": true,
+            "tcp_fast_open": true,
+            "users": [
+                {
+                    "uuid": "2f16e04c-8a65-42e6-a35a-c9f919efb793"
+                }
+            ],
+            "transport": {
+                "type": "ws",
+                "path": ""
             }
-          },
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "tgju.org",
-            "alpn": [
-              "h2"
-            ]
-          }
-        },
-        "tag": "proxy"
-      },
-      {
-        "tag": "direct",
-        "protocol": "freedom"
-      },
-      {
-        "tag": "block",
-        "protocol": "blackhole"
-      }
-    ],
-    "routing": {
-      "domainStrategy": "AsIs",
-      "rules": [
-        {
-          "type": "field",
-          "outboundTag": "proxy",
-          "domain": [
-            "domain:googleapis.cn",
-            "domain:gstatic.com"
-          ]
-        },
-        {
-          "type": "field",
-          "port": "443",
-          "network": "udp",
-          "outboundTag": "block"
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "geosite:private"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "domain": [
-            "domain:ir",
-            "geosite:category-ir"
-          ]
-        },
-        {
-          "type": "field",
-          "outboundTag": "direct",
-          "ip": [
-            "geoip:ir"
-          ]
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "direct-dns"
-          ],
-          "outboundTag": "direct"
-        },
-        {
-          "type": "field",
-          "inboundTag": [
-            "dns-module"
-          ],
-          "outboundTag": "proxy"
         }
-      ]
+    ],
+    "outbounds": [
+        {
+            "type": "urltest",
+            "tag": "auto",
+            "outbounds": [
+                "proxysb_000037_LHQeM",
+                "proxysb_000167_aRtxj",
+                "proxysb_000179_xKolQ",
+                "proxysb_000203_nyQwN",
+                "proxysb_000240_xCqQA",
+                "proxysb_000283_gwDPb",
+                "proxysb_000289_gNRoh",
+                "proxysb_000302_vbQKG",
+                "proxysb_000362_zmaSL"
+            ],
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": "3m",
+            "tolerance": 55,
+            "idle_timeout": "33m",
+            "interrupt_exist_connections": false
+        },
+        {
+            "type": "direct",
+            "tag": "direct"
+        },
+        {
+            "type": "block",
+            "tag": "block"
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000037_LHQeM",
+            "server": "57.129.132.223",
+            "server_port": 80,
+            "uuid": "dbb78c94-9f87-4d7d-b945-2000b60352fd",
+            "transport": {
+                "type": "ws",
+                "path": "/vless/"
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000167_aRtxj",
+            "server": "38.107.232.36",
+            "server_port": 80,
+            "uuid": "18cf8db1-9f86-43f7-baa0-382efb7f2dfa",
+            "transport": {
+                "type": "ws",
+                "path": "/vless/"
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000179_xKolQ",
+            "server": "31.56.18.99",
+            "server_port": 443,
+            "uuid": "0ef68b29-266e-4e0a-b935-eaa02975a439",
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "play.cloudconsole.ru",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "reality": {
+                    "enabled": true,
+                    "public_key": "RtoBkG8dr6pam2Z7bskxQxSlw17C1pDfzYeafDo2nG8",
+                    "short_id": "d16188300cd57a53"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000203_nyQwN",
+            "server": "47.253.226.114",
+            "server_port": 443,
+            "uuid": "055a1ce8-2a16-4a0d-a2c2-22826c9b2413",
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "www.cloudflare.com",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "reality": {
+                    "enabled": true,
+                    "public_key": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000240_xCqQA",
+            "server": "130.78.30.147",
+            "server_port": 443,
+            "uuid": "352a250d-080b-47b5-b7db-f9f8fa31c551",
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "105ky37.virtual-network.lol",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000283_gwDPb",
+            "server": "194.233.67.103",
+            "server_port": 2053,
+            "uuid": "100cfbe2-afd5-40cf-84df-063b010ee759",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "www.apple.com",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "reality": {
+                    "enabled": true,
+                    "public_key": "un_9X4oh5ODWIcXl_jiuUaox4XOJE7oZpSPWGb46tRI",
+                    "short_id": "07a66150eac3db28"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000289_gNRoh",
+            "server": "45.144.112.55",
+            "server_port": 443,
+            "uuid": "d65cc14c-f53f-4fe2-b262-97856601319c",
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "yahoo.com",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "reality": {
+                    "enabled": true,
+                    "public_key": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
+                    "short_id": "c39cc7310a"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000302_vbQKG",
+            "server": "132.243.163.125",
+            "server_port": 443,
+            "uuid": "4201786b-d99b-4147-a5f0-20d47acddb81",
+            "flow": "xtls-rprx-vision",
+            "tls": {
+                "enabled": true,
+                "insecure": false,
+                "server_name": "4935e4t.de25.h1clayd.click",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                },
+                "reality": {
+                    "enabled": true,
+                    "public_key": "MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw",
+                    "short_id": "6976d670818644cc"
+                },
+                "record_fragment": true,
+                "fragment": true
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        },
+        {
+            "type": "vless",
+            "tag": "proxysb_000362_zmaSL",
+            "server": "ov-france1.09vpn.com",
+            "server_port": 80,
+            "uuid": "f5c47e9c-914a-4a91-a81e-a5a77bc10fc1",
+            "transport": {
+                "type": "ws",
+                "path": "/vless/",
+                "headers": {
+                    "Host": "ov-france1.09vpn.com"
+                }
+            },
+            "connect_timeout": "1s",
+            "tcp_fast_open": true,
+            "tcp_multi_path": true,
+            "tcp_keep_alive": "1s",
+            "udp_fragment": true
+        }
+    ],
+    "dns": {
+        "servers": [
+            {
+                "type": "hosts",
+                "tag": "dns_local",
+                "predefined": {
+                    "localhost": [
+                        "127.0.0.1",
+                        "::1"
+                    ]
+                }
+            },
+            {
+                "type": "fakeip",
+                "tag": "dns_fakeip",
+                "inet4_range": "198.18.0.0/15",
+                "inet6_range": "fc00::/18"
+            },
+            {
+                "type": "https",
+                "tag": "dns_doh1",
+                "server": "1.1.1.1"
+            },
+            {
+                "type": "https",
+                "tag": "dns_doh2",
+                "server": "8.8.8.8"
+            },
+            {
+                "type": "local",
+                "tag": "dns0"
+            },
+            {
+                "type": "tcp",
+                "tag": "dns01",
+                "server": "37.156.15.246",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns02",
+                "server": "78.39.119.115",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns03",
+                "server": "80.210.22.73",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns04",
+                "server": "185.136.194.234",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns05",
+                "server": "93.118.162.13",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns06",
+                "server": "5.74.124.128",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns07",
+                "server": "2.177.69.213",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns08",
+                "server": "217.219.163.3",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns09",
+                "server": "5.235.186.161",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns10",
+                "server": "217.219.163.68",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns11",
+                "server": "78.38.26.136",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns12",
+                "server": "195.211.47.199",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns13",
+                "server": "80.210.44.69",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns14",
+                "server": "94.183.83.164",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns15",
+                "server": "93.114.105.200",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns16",
+                "server": "94.183.130.253",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns17",
+                "server": "80.210.17.163",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns18",
+                "server": "5.236.93.48",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns19",
+                "server": "128.65.180.193",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns20",
+                "server": "185.3.202.167",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns21",
+                "server": "5.238.193.244",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns22",
+                "server": "78.38.49.84",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns23",
+                "server": "84.241.38.166",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns24",
+                "server": "81.91.159.58",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns25",
+                "server": "37.156.15.246",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns26",
+                "server": "188.121.144.154",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns27",
+                "server": "2.191.25.243",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns28",
+                "server": "2.189.146.228",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns29",
+                "server": "89.219.244.22",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns30",
+                "server": "94.183.28.60",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns31",
+                "server": "2.191.19.78",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns32",
+                "server": "5.239.97.243",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns33",
+                "server": "2.189.146.255",
+                "server_port": 53
+            },
+            {
+                "type": "tcp",
+                "tag": "dns34",
+                "server": "109.230.83.245",
+                "server_port": 53
+            }
+        ],
+        "final": "dns0"
     },
-    "metrics": {
-      "listen": "127.0.0.1:10812"
-    },
-    "policy": {
-      "system": {
-        "statsOutboundUplink": true,
-        "statsOutboundDownlink": true
-      }
-    },
-    "stats": {},
-    "remarks": "H2 | Official | 162.159.198.212 | 8095 | MASQUE Nav"
-  }
+    "route": {
+        "default_domain_resolver": {
+            "server": "dns0",
+            "rewrite_ttl": 60,
+            "client_subnet": "1.1.1.1"
+        }
+    }
+}
