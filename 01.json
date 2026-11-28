@@ -112,10 +112,7 @@
         "network": "ws",
         "security": "none",
         "wsSettings": {
-          "path": "/",
-          "headers": {
-          "Host": "bama.ir"
-          }
+          "path": "/"
         }
       },
       "sniffing": {
